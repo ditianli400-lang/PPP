@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Match à proximité</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+body{margin:0;background:#050914;font-family:"Noto Sans",sans-serif;color:#fff;}
+.mobile{width:100%;max-width:430px;min-height:100vh;margin:auto;background:#101827;position:relative;overflow:hidden;}
+.header{text-align:center;padding:20px 10px;}
+.header h2{margin:0;font-size:22px;}
+.timer{margin-top:8px;font-size:22px;font-weight:bold;color:#60a5fa;}
+.container{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;padding-bottom:100px;}
+.card{background:#1e293b;border-radius:15px;overflow:hidden;position:relative;}
+.online-tag{position:absolute;top:10px;left:10px;z-index:5;background:#f59e0b;color:white;padding:5px 9px;border-radius:8px;font-size:12px;font-weight:bold;}
+.card img{width:100%;height:210px;object-fit:cover;}
+.info{padding:10px;}
+.name{font-size:17px;font-weight:bold;}
+.location{font-size:12px;color:#fda4af;margin-top:5px;}
+.views{font-size:12px;color:#94a3b8;margin-top:5px;}
+.btn{width:90%;margin:10px 5%;padding:12px;border:none;border-radius:12px;background:linear-gradient(90deg,#3b82f6,#a855f7);color:white;font-size:14px;}
+.unlock-bar{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:90%;max-width:390px;padding:16px;background:#00c853;border-radius:30px;text-align:center;font-size:18px;font-weight:bold;z-index:999;}
+.chat-page{display:none;min-height:100vh;background:#101827;}
+.chat-header{display:flex;align-items:center;gap:12px;padding:15px;border-bottom:1px solid #334155;}
+.back{background:none;border:none;color:white;font-size:25px;}
+.avatar{width:45px;height:45px;border-radius:50%;object-fit:cover;}
+.chat-name{font-size:18px;font-weight:bold;}
+.messages{padding:20px;min-height:70vh;}
+.msg{background:#273449;padding:14px;border-radius:18px;margin-bottom:15px;font-size:14px;}
+.chat-bottom{position:fixed;bottom:20px;width:100%;max-width:430px;padding:0 20px;}
+.chat-bottom button{width:100%;padding:16px;border:none;border-radius:30px;background:#00c853;color:white;font-size:18px;font-weight:bold;}
+.footer{padding:30px 20px 90px;font-size:12px;line-height:1.8;color:#94a3b8;}
+.footer-title{text-align:center;font-size:14px;color:#cbd5e1;}
+.footer-line{height:1px;background:#334155;margin:15px 0;}
+.footer-links{text-align:center;margin-top:20px;}
+.footer-links a{color:#94a3b8;text-decoration:none;margin:0 8px;}
+.footer-links span{color:#475569;}
+</style>
+</head>
+<body>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1776222013575293');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1776222013575293&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<div class="mobile">
+<div id="home">
+  <div class="header">
+    <h2>Match réussi (Vérifié)</h2>
+    <div class="timer">04:38</div>
+  </div>
+  <div class="container" id="userList"></div>
+  <div class="unlock-bar" onclick="goDownload()">🔒 Débloquer plus d'infos</div>
+  <footer class="footer">
+    <div class="footer-title">Recherche des meilleures correspondances près de vous</div>
+    <div class="footer-line"></div>
+    <p>【Déclaration】Cette plateforme propose uniquement des services de rencontre et de match. Tous les profils sont vérifiés. Toute activité illégale, harcèlement ou comportement inapproprié est strictement interdit.</p>
+    <p>Pour votre sécurité, des mesures de protection sont en place. En cas de contenu inapproprié, contactez le support.</p>
+    <div class="footer-links">
+      <a href="#">Politique de confidentialité</a><span>|</span>
+      <a href="#">Conditions d'utilisation</a><span>|</span>
+      <a href="#">Nous contacter</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+const DOWNLOAD_URL = "https://b-xs.com/saveapp/jiema";
+
+const users = [
+  {name:"Léa", img:"31.png", distance:"À 0,8 km", views:"1 265 vues", messages:["Salut 😊 Ravie de te rencontrer","Ton profil m'a l'air intéressant","Tu aimes faire quoi pour te détendre ?"]},
+  {name:"Emma", img:"002.jpg", distance:"À 1,2 km", views:"856 vues", messages:["Coucou","Comment s'est passée ta journée ?","On peut parler de tes passions ?"]},
+  {name:"Chloé", img:"003.jpg", distance:"À 2 km", views:"728 vues", messages:["Enchantée","J'aime écouter de la musique pour me détendre","Et toi ?"]},
+  {name:"Jade", img:"004.jpg", distance:"À 3 km", views:"624 vues", messages:["Salut, merci de m'avoir regardée","J'aimerais qu'on apprenne à se connaître","Partager les petits moments du quotidien"]},
+  {name:"Manon", img:"005.jpg", distance:"À 1,8 km", views:"945 vues", messages:["Bonsoir 😊","Tu as fini ta journée ?","Quelque chose de cool récemment ?"]},
+  {name:"Inès", img:"006.jpg", distance:"À 2,5 km", views:"532 vues", messages:["Premier message, un peu timide","Mais contente de rencontrer de nouvelles personnes","Tu aimes faire quoi ?"]},
+  {name:"Camille", img:"007.jpg", distance:"À 4 km", views:"861 vues", messages:["Salut","J'espère trouver quelqu'un avec qui discuter","On peut apprendre à se connaître doucement"]},
+  {name:"Sarah", img:"008.jpg", distance:"À 1 km", views:"1 142 vues", messages:["Je viens de voir ton profil","Il m'a l'air sympa","On peut discuter un peu ?"]},
+  {name:"Lina", img:"009.jpg", distance:"À 3,5 km", views:"692 vues", messages:["Coucou","Comment tu te sens aujourd'hui ?","Hâte de rencontrer de nouvelles personnes"]},
+  {name:"Julie", img:"000.jpg", distance:"À 0,5 km", views:"1 037 vues", messages:["Salut, contente de te connaître","Tu aimes voyager ?","On peut échanger sur nos passions"]}
+];
+
+const list = document.getElementById("userList");
+users.forEach((user, index) => {
+  let card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="online-tag">Disponible</div>
+    <img src="${user.img}">
+    <div class="info">
+      <div class="name">${user.name}</div>
+      <div class="location">📍 ${user.distance}</div>
+      <div class="views">${user.views}</div>
+    </div>
+    <button class="btn">Voir le profil</button>
+  `;
+  card.onclick = () => openChat(index);
+  list.appendChild(card);
+});
+
+function openChat(index) {
+  let user = users[index];
+  document.getElementById("home").style.display = "none";
+  document.getElementById("chat").style.display = "block";
+  document.getElementById("chatAvatar").src = user.img;
+  document.getElementById("chatName").innerHTML = user.name;
+  let box = document.getElementById("messages");
+  box.innerHTML = "";
+  user.messages.forEach(text => {
+    let div = document.createElement("div");
+    div.className = "msg";
+    div.innerHTML = text;
+    box.appendChild(div);
+  });
+}
+
+function backHome() {
+  document.getElementById("chat").style.display = "none";
+  document.getElementById("home").style.display = "block";
+}
+
+function goDownload() {
+  if (typeof fbq !== 'undefined') {
+    fbq('track', 'Contact');
+  }
+  setTimeout(function() {
+    window.location.href = DOWNLOAD_URL;
+  }, 300);
+}
+</script>
+
+<div id="chat" class="chat-page">
+  <div class="chat-header">
+    <button class="back" onclick="backHome()">←</button>
+    <img id="chatAvatar" class="avatar" src="">
+    <div>
+      <div class="chat-name" id="chatName"></div>
+      <div style="color:#22c55e;font-size:12px;">● En ligne</div>
+    </div>
+  </div>
+  <div class="messages" id="messages"></div>
+  <div class="chat-bottom">
+    <button onclick="goDownload()">Commencer à discuter</button>
+  </div>
+</div>
+
+<script>
+let seconds = 278;
+setInterval(() => {
+  if (seconds > 0) seconds--;
+  let m = Math.floor(seconds / 60);
+  let s = seconds % 60;
+  if (s < 10) s = "0" + s;
+  document.querySelector(".timer").innerHTML = m + ":" + s;
+}, 1000);
+</script>
+</div>
+</body>
+</html>
